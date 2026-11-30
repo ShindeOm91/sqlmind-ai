@@ -3,6 +3,7 @@ package com.sqlmind.ai.controller;
 import java.util.Map;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -25,9 +26,15 @@ public class AIController {
 
     @PostMapping("/generate-sql")
     public ResponseEntity<Map<String, String>> generateSQL(
-            @Valid @RequestBody GenerateSqlRequest request) {
+            @Valid @RequestBody GenerateSqlRequest request,
+            Authentication authentication) {
 
-        String sql = aiService.generateSQL(request.prompt());
+        String userEmail = authentication.getName();
+
+        String sql = aiService.generateSQL(
+                request.prompt(),
+                userEmail
+        );
 
         return ResponseEntity.ok(Map.of("sql", sql));
     }
