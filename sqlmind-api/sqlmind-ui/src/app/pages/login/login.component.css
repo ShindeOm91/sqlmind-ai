@@ -519,3 +519,8 @@ footer {
     min-height: 50px;
   }
 }
+.error-message {
+  color: #ff6b6b;
+  font-size: 13px;
+  margin-bottom: 12px;
+}

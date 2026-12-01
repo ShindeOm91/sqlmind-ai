@@ -1,0 +1,93 @@
+
+<div class="dashboard">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-icon">✦</span>
+      <span>SQLMind<span class="highlight"> AI</span></span>
+    </div>
+
+    <button class="new-query">+ New Query</button>
+
+    <div class="menu-label">WORKSPACE</div>
+
+    <div class="menu-item active">⌘ &nbsp; SQL Assistant</div>
+    <div class="menu-item">◷ &nbsp; Query History</div>
+    <div class="menu-item">▣ &nbsp; Projects</div>
+
+    <div class="sidebar-bottom">
+      <div class="user-avatar">{{ userName.charAt(0).toUpperCase() }}</div>
+      <div class="user-info">
+        <strong>{{ userName }}</strong>
+        <small>Developer</small>
+      </div>
+      <button class="logout" (click)="logout()">↪</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <span class="breadcrumb">Workspace /</span>
+        <strong> SQL Assistant</strong>
+      </div>
+      <span class="status"><span></span> AI Engine Ready</span>
+    </header>
+
+    <section class="welcome">
+      <div class="welcome-tag">✦ YOUR AI SQL ASSISTANT</div>
+
+      <h1>What would you like to <span>query?</span></h1>
+
+      <p>
+        Describe what you need in plain English.
+        I'll turn it into optimized SQL for you.
+      </p>
+    </section>
+
+    <section class="query-card">
+
+      <div class="card-header">
+        <div>
+          <span class="ai-icon">✦</span>
+          <strong>Generate SQL</strong>
+        </div>
+        <span class="model-tag">Gemini AI</span>
+      </div>
+
+      <textarea
+        placeholder="e.g. Show all employees whose salary is greater than 50000..."
+        rows="5">
+      </textarea>
+
+      <div class="query-footer">
+        <span>Describe your query in natural language</span>
+        <button class="generate-btn">✦ Generate SQL →</button>
+      </div>
+
+    </section>
+
+    <section class="suggestions">
+      <h3>Try asking something like</h3>
+
+      <div class="suggestion-grid">
+        <div class="suggestion-card">
+          <span>👥</span>
+          <p>Find all active employees</p>
+        </div>
+
+        <div class="suggestion-card">
+          <span>💰</span>
+          <p>Get the second highest salary</p>
+        </div>
+
+        <div class="suggestion-card">
+          <span>📊</span>
+          <p>Count employees by department</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>

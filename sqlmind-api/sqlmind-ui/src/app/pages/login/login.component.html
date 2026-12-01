@@ -92,7 +92,9 @@
               required
             >
           </div>
-
+          <div class="error-message" *ngIf="errorMessage">
+            {{ errorMessage }}
+          </div>
           <button
             type="button"
             class="login-btn"
