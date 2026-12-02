@@ -351,3 +351,45 @@
     flex-direction: column;
   }
 }
+.result-card {
+  margin-top: 22px;
+  padding: 20px;
+  background: #0b0d18;
+  border: 1px solid #38304f;
+  border-radius: 10px;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.result-header button {
+  background: #29213f;
+  color: #c4b5fd;
+  border: none;
+  padding: 8px 13px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.result-card pre {
+  color: #86efac;
+  white-space: pre-wrap;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.error-message {
+  color: #ff6b6b;
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+.generate-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

@@ -56,14 +56,25 @@
         <span class="model-tag">Gemini AI</span>
       </div>
 
-      <textarea
-        placeholder="e.g. Show all employees whose salary is greater than 50000..."
-        rows="5">
+      <textarea [(ngModel)]="prompt" placeholder="e.g. Show all employees whose salary is greater than 50000..." rows="5">
       </textarea>
 
       <div class="query-footer">
         <span>Describe your query in natural language</span>
-        <button class="generate-btn">✦ Generate SQL →</button>
+        <button class="generate-btn" (click)="generateSQL()" [disabled]="isLoading">
+          {{ isLoading ? 'Generating...' : '✦ Generate SQL →' }}
+        </button>
+      </div>
+      <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+      
+      <div class="result-card" *ngIf="generatedSQL">
+        <div class="result-header">
+          <strong>Generated SQL</strong>
+          <button (click)="copySQL()">Copy SQL</button>
+        </div>
+        <pre>{{ generatedSQL }}</pre>
       </div>
 
     </section>
