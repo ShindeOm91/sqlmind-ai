@@ -1,18 +1,19 @@
 
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AiService } from '../../services/ai.service';
-import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './dashboard.component.html',
-  styleUrl: './dashboard.component.css',
+  styleUrl: './dashboard.component.css'
 })
-export class DashboardComponent {
+export class DashboardComponent implements OnInit {
+
   userName = localStorage.getItem('userName') || 'Developer';
 
   prompt = '';
@@ -20,10 +21,17 @@ export class DashboardComponent {
   errorMessage = '';
   isLoading = false;
 
+  queryHistory: any[] = [];
+  historyError = '';
+
   constructor(
     private router: Router,
-    private aiService: AiService,
+    private aiService: AiService
   ) {}
+
+  ngOnInit() {
+    this.loadQueryHistory();
+  }
 
   generateSQL() {
     if (!this.prompt.trim() || this.isLoading) {
@@ -41,14 +49,42 @@ export class DashboardComponent {
 
         if (!this.generatedSQL) {
           this.errorMessage = 'No SQL query returned by AI.';
+          return;
         }
+
+        this.loadQueryHistory();
       },
       error: (error) => {
         this.isLoading = false;
         this.errorMessage =
-          error.error?.message || 'Failed to generate SQL. Please try again.';
-      },
+          error.error?.message || 'Failed to generate SQL.';
+      }
     });
+  }
+
+  loadQueryHistory() {
+    this.historyError = '';
+
+    this.aiService.getQueryHistory().subscribe({
+      next: (response) => {
+        this.queryHistory = Array.isArray(response)
+          ? response
+          : response.data || [];
+      },
+      error: (error) => {
+        console.error('Query history error:', error);
+        this.historyError = 'Unable to load query history.';
+      }
+    });
+  }
+
+  selectHistory(item: any) {
+    this.prompt = item.prompt;
+    this.generatedSQL = item.generatedSql;
+  }
+
+  copySQL() {
+    navigator.clipboard.writeText(this.generatedSQL);
   }
 
   logout() {
@@ -56,8 +92,5 @@ export class DashboardComponent {
     localStorage.removeItem('userName');
     localStorage.removeItem('userEmail');
     this.router.navigate(['/login']);
-  }
-  copySQL() {
-    navigator.clipboard.writeText(this.generatedSQL);
   }
 }

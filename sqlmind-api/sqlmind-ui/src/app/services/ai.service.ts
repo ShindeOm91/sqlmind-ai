@@ -9,21 +9,30 @@ import { Observable } from 'rxjs';
 export class AiService {
 
   private apiUrl = '/api/v1/ai';
+  private queryUrl = '/api/v1/queries';
 
   constructor(private http: HttpClient) {}
 
-  generateSQL(prompt: string): Observable<any> {
-
+  private getHeaders(): HttpHeaders {
     const token = localStorage.getItem('accessToken');
 
-    const headers = new HttpHeaders({
+    return new HttpHeaders({
       Authorization: `Bearer ${token}`
     });
+  }
 
+  generateSQL(prompt: string): Observable<any> {
     return this.http.post(
       `${this.apiUrl}/generate-sql`,
       { prompt },
-      { headers }
+      { headers: this.getHeaders() }
+    );
+  }
+
+  getQueryHistory(): Observable<any> {
+    return this.http.get(
+      `${this.queryUrl}/history`,
+      { headers: this.getHeaders() }
     );
   }
 }

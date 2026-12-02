@@ -100,5 +100,38 @@
       </div>
     </section>
 
+    <section class="history-section">
+      <div class="history-heading">
+        <h3>Recent Query History</h3>
+        <button (click)="loadQueryHistory()">Refresh ↻</button>
+      </div>
+
+      <p class="history-error" *ngIf="historyError">
+        {{ historyError }}
+      </p>
+
+      <div class="empty-history" *ngIf="queryHistory.length === 0 && !historyError">
+        <span>◷</span>
+        <p>No query history yet.</p>
+        <small>Your generated SQL queries will appear here.</small>
+      </div>
+
+      <div class="history-list" *ngIf="queryHistory.length > 0">
+        <div
+          class="history-item"
+          *ngFor="let item of queryHistory"
+          (click)="selectHistory(item)">
+
+          <div class="history-item-content">
+            <strong>{{ item.prompt }}</strong>
+            <small>{{ item.createdAt | date:'medium' }}</small>
+          </div>
+
+          <span class="history-arrow">↗</span>
+        </div>
+      </div>
+    </section>
+
+
   </main>
 </div>
